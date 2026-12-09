@@ -47,11 +47,11 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 - [x] Documentar pasos exactos para Windows y Linux/macOS.
 - [x] Comprobar en Ubuntu el arranque local con MySQL saludable y `/actuator/health` en `UP` (puerto externo 8081).
 - [ ] Verificar una ejecución desde una copia limpia del repositorio.
-- [x] Preparar un modo de ejecución que conecte solo la API a MySQL administrado mediante variables de entorno.
+- [x] Preparar un modo de ejecución que conecte solo la API a MySQL administrado mediante variables de entorno y no interfiera con el Compose local.
 - [ ] **Criterio obligatorio:** aprovisionar una instancia MySQL en un proveedor de nube.
 - [ ] **Criterio obligatorio:** conectar la API a esa instancia y verificar migración, salud y persistencia.
 
-**Pendiente de comprobación:** el usuario verificó Docker Compose en su terminal Ubuntu; el entorno restringido del agente sigue sin acceso directo al motor. Falta repetir el arranque desde una copia limpia y conectar una base administrada en la nube. MySQL local no satisface el requisito de proveedor de nube.
+**Pendiente de comprobación:** el usuario verificó Docker Compose en su terminal Ubuntu; el entorno restringido del agente sigue sin acceso directo al motor. Se eligió Azure Database for MySQL Flexible Server y se preparó la guía `docs/AZURE.md`. Falta repetir el arranque desde una copia limpia y conectar una base administrada en la nube. MySQL local no satisface el requisito de proveedor de nube.
 
 ## Etapa 6. Entrega pública y extras de infraestructura
 

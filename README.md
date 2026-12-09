@@ -67,9 +67,9 @@ Para las pruebas locales, comprueba `java -version` y ejecuta `./mvnw test` en L
 
 ## Persistencia en la nube: criterio pendiente
 
-La entrega final debe crear una instancia MySQL administrada en un proveedor de nube y conectar la API a ella. El archivo `compose.cloud.yaml` ya permite ejecutar **solo la API** contra esa instancia, mediante `DB_URL`, `DB_USER` y `DB_PASSWORD`. Copia `.env.cloud.example` a `.env.cloud`, rellena los valores reales fuera de Git y ejecuta `docker compose --env-file .env.cloud -f compose.cloud.yaml up --build -d` cuando la base esté aprovisionada y sea accesible. La URL de ejemplo exige TLS y verificación de identidad; puede requerir configurar el certificado de confianza del proveedor.
+La entrega final debe crear una instancia MySQL administrada en un proveedor de nube y conectar la API a ella. Se eligió **Azure Database for MySQL Flexible Server**; los pasos de creación, coste, conexión y comprobación están en [docs/AZURE.md](docs/AZURE.md). El archivo `compose.cloud.yaml` ejecuta **solo la API** contra esa instancia, mediante `DB_URL`, `DB_USER` y `DB_PASSWORD`. Usa un proyecto Compose distinto y el puerto externo 8082 por defecto para que pueda coexistir con la API local en 8081. La URL de ejemplo exige TLS y verificación de identidad.
 
-Falta seleccionar el proveedor, aprovisionar la base, autorizar el acceso desde la API y verificar allí la migración y la persistencia. Hasta completar esos pasos, no se considerará cumplido el requisito de nube. El despliegue de **toda** la solución en la nube es un punto extra distinto.
+Falta aprovisionar la base en Azure, autorizar el acceso desde la API y verificar allí la migración y la persistencia. Hasta completar esos pasos, no se considerará cumplido el requisito de nube. El despliegue de **toda** la solución en la nube es un punto extra distinto.
 
 ## Seguimiento
 
