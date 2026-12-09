@@ -74,7 +74,8 @@ public class Branch {
     }
 
     public void removeProduct(Product product) {
-        if (product.getBranch() != this || !products.remove(product)) {
+        if (!Objects.equals(product.getBranch().getId(), id)
+                || !products.removeIf(existing -> Objects.equals(existing.getId(), product.getId()))) {
             throw new IllegalArgumentException("El producto no pertenece a esta sucursal");
         }
         product.detachFromBranch();

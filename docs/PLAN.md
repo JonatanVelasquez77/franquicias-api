@@ -24,12 +24,14 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 
 ## Etapa 3. API obligatoria
 
-- [ ] Crear franquicia, sucursal y producto.
-- [ ] Eliminar producto y modificar su stock.
-- [ ] Consultar los productos con mayor stock por cada sucursal de una franquicia.
-- [ ] Documentar rutas, ejemplos y códigos HTTP.
+- [x] Crear franquicia, sucursal y producto.
+- [x] Eliminar producto y modificar su stock.
+- [x] Consultar los productos con mayor stock por cada sucursal de una franquicia.
+- [x] Documentar rutas, ejemplos y códigos HTTP.
 
 **Decisiones del contrato:** en un empate de stock se devolverán todos los productos empatados; las sucursales sin productos no aparecerán en ese listado. La frase «eliminar un nuevo producto» se interpreta como eliminar un producto existente de la sucursal.
+
+**Comprobación:** tres pruebas de integración HTTP cubren creación, cambio de stock, eliminación, validación, pertenencia a sucursal, máximos, empates y sucursales vacías. La prueba de persistencia existente también pasó.
 
 ## Etapa 4. Calidad y puntos extra de la API
 
@@ -41,12 +43,13 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 
 - [x] Agregar Dockerfile y Docker Compose para iniciar API y MySQL con un comando.
 - [x] Documentar pasos exactos para Windows y Linux/macOS.
+- [x] Comprobar en Ubuntu el arranque local con MySQL saludable y `/actuator/health` en `UP` (puerto externo 8081).
 - [ ] Verificar una ejecución desde una copia limpia del repositorio.
 - [x] Preparar un modo de ejecución que conecte solo la API a MySQL administrado mediante variables de entorno.
 - [ ] **Criterio obligatorio:** aprovisionar una instancia MySQL en un proveedor de nube.
 - [ ] **Criterio obligatorio:** conectar la API a esa instancia y verificar migración, salud y persistencia.
 
-**Pendiente de comprobación:** la configuración de Compose pasó `config --quiet`, pero este entorno no permite iniciar contenedores. El arranque real con Docker se comprobará en un equipo con el motor disponible. La prueba con MySQL local de la etapa 2 no satisface el requisito de proveedor de nube.
+**Pendiente de comprobación:** el usuario verificó Docker Compose en su terminal Ubuntu; el entorno restringido del agente sigue sin acceso directo al motor. Falta repetir el arranque desde una copia limpia y conectar una base administrada en la nube. MySQL local no satisface el requisito de proveedor de nube.
 
 ## Etapa 6. Entrega pública y extras de infraestructura
 

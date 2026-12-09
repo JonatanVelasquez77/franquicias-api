@@ -4,7 +4,7 @@ Prueba técnica desarrollada con Spring Boot. Este repositorio se construye por 
 
 ## Estado actual
 
-**Etapa 2: datos y persistencia local.** Están creadas las entidades, la migración inicial de MySQL y la configuración por variables de entorno. Los contenedores de la API y MySQL están preparados para desarrollo local. **Todavía no hay una base de datos aprovisionada en la nube**; ese criterio del enunciado sigue pendiente. Los endpoints de negocio corresponden a la etapa 3.
+**Etapa 3: API obligatoria.** Están implementados los endpoints de franquicias, sucursales, productos, stock y consulta de máximo stock por sucursal. La base local funciona con MySQL y Docker Compose. **Todavía no hay una base de datos aprovisionada en la nube**; ese criterio del enunciado sigue pendiente.
 
 ## Requisitos para desarrollo local
 
@@ -74,3 +74,5 @@ Falta seleccionar el proveedor, aprovisionar la base, autorizar el acceso desde 
 Cada etapa se registrará en Git y tendrá una comprobación concreta. Consulta [docs/PLAN.md](docs/PLAN.md) antes de avanzar. Nunca se deben subir credenciales, contraseñas ni archivos `.env` al repositorio público.
 
 El esquema y la relación entre entidades se explican en [docs/MODELO_DATOS.md](docs/MODELO_DATOS.md).
+
+El contrato de los endpoints, ejemplos y códigos HTTP está en [docs/API.md](docs/API.md).
