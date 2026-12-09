@@ -44,7 +44,16 @@ docker-compose ps
 curl http://localhost:8080/actuator/health
 ```
 
-Si `docker info` indica falta de permisos, prueba `sudo docker info`. Si funciona con `sudo`, agrega tu usuario al grupo `docker` con `sudo usermod -aG docker "$USER"`, cierra la sesión de Ubuntu por completo, vuelve a entrar y comprueba `docker info`. El grupo `docker` otorga privilegios equivalentes a administrador; consulta el [procedimiento oficial](https://docs.docker.com/engine/install/linux-postinstall/). Si también falla con `sudo`, comprueba que el servicio Docker esté activo. No necesitas instalar el plugin `docker compose` para esta instalación si `docker-compose` ya funciona. En macOS se usan los mismos comandos de arranque con Docker Desktop, normalmente con `docker compose`.
+Si `docker info` indica falta de permisos, prueba `sudo docker info`. Si funciona con `sudo`, puedes usar `sudo docker-compose` en lugar de `docker-compose` en los comandos anteriores. Esto es especialmente práctico con Docker instalado por Snap y evita reiniciar el motor mientras haya otros contenedores activos. La [documentación de Docker Snap](https://github.com/canonical/docker-snap/blob/main/README.md) explica cómo habilitar después el acceso sin `sudo`; el grupo `docker` otorga privilegios equivalentes a administrador. Si `sudo docker info` también falla, comprueba que el servicio Docker esté activo. No necesitas instalar el plugin `docker compose` si `docker-compose` ya funciona. En macOS se usan los mismos comandos de arranque con Docker Desktop, normalmente con `docker compose`.
+
+En un equipo donde `sudo docker info` funciona y `docker-compose version` existe, el arranque exacto es:
+
+```bash
+sudo docker-compose config --quiet
+sudo docker-compose up --build -d
+sudo docker-compose ps
+curl http://localhost:8080/actuator/health
+```
 
 `DB_NAME` es el nombre de la base y `DB_USER` el usuario de la aplicación. `DB_PASSWORD` y `DB_ROOT_PASSWORD` son **contraseñas nuevas que eliges para MySQL local**; no se obtienen de internet. Puedes generar cada una con `openssl rand -hex 24`. Usa dos valores diferentes y no compartas el contenido de `.env`. Las credenciales de una base administrada en la nube serán otras, proporcionadas o definidas al crearla en ese proveedor.
 
