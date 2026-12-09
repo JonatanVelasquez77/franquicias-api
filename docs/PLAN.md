@@ -15,10 +15,12 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 
 ## Etapa 2. Datos y persistencia
 
-- [ ] Modelar franquicia, sucursal y producto con identificadores y relaciones.
-- [ ] Configurar MySQL mediante variables de entorno, sin credenciales en Git.
-- [ ] Definir migraciones de esquema y reglas de validación (nombres y stock no negativo).
-- [ ] Comprobar persistencia después de reiniciar la aplicación.
+- [x] Modelar franquicia, sucursal y producto con identificadores y relaciones.
+- [x] Configurar MySQL mediante variables de entorno, sin credenciales en Git.
+- [x] Definir migraciones de esquema y reglas de validación (nombres y stock no negativo).
+- [x] Comprobar persistencia después de reiniciar la aplicación.
+
+**Comprobación:** dos pruebas automáticas pasaron con H2; la aplicación arrancó contra MySQL 8.0.46, Flyway aplicó la migración v1 y un registro siguió presente tras reiniciar la API. El endpoint `/actuator/health` respondió `UP`.
 
 ## Etapa 3. API obligatoria
 
@@ -37,10 +39,12 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 
 ## Etapa 5. Ejecución en otros equipos
 
-- [ ] Agregar Dockerfile y Docker Compose para iniciar API y MySQL con un comando.
-- [ ] Documentar pasos exactos para Windows y Linux/macOS.
+- [x] Agregar Dockerfile y Docker Compose para iniciar API y MySQL con un comando.
+- [x] Documentar pasos exactos para Windows y Linux/macOS.
 - [ ] Verificar una ejecución desde una copia limpia del repositorio.
 - [ ] Configurar una opción de MySQL administrado en un proveedor de nube mediante variables de entorno.
+
+**Pendiente de comprobación:** la configuración de Compose pasó `config --quiet`, pero este entorno no permite iniciar contenedores. El arranque real con Docker se comprobará en un equipo con el motor disponible.
 
 ## Etapa 6. Entrega pública y extras de infraestructura
 
