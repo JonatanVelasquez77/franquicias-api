@@ -1,0 +1,51 @@
+# Plan de trabajo y criterios de cierre
+
+Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una etapa terminada debe dejar un commit de Git y una breve explicación en el README si cambia la forma de ejecutar la aplicación.
+
+## Etapa 1. Base reproducible
+
+- [x] Generar el proyecto Spring Boot con versión fija, Java 21 y Maven Wrapper para Windows, Linux y macOS.
+- [x] Iniciar el repositorio Git dentro de `franquicias-api`.
+- [x] Registrar requisitos, decisiones y plan de entrega.
+- [x] Compilar el proyecto con JDK 21 en este entorno.
+
+**Comprobación:** `mvnw.cmd -DskipTests package` en Windows o `./mvnw -DskipTests package` en Linux/macOS.
+
+**Resultado local:** Maven Wrapper 3.10.2 y JDK 21 compilaron el proyecto correctamente. Se omitieron las pruebas porque la prueba de arranque generada necesita la configuración de base de datos que corresponde a la siguiente etapa.
+
+## Etapa 2. Datos y persistencia
+
+- [ ] Modelar franquicia, sucursal y producto con identificadores y relaciones.
+- [ ] Configurar MySQL mediante variables de entorno, sin credenciales en Git.
+- [ ] Definir migraciones de esquema y reglas de validación (nombres y stock no negativo).
+- [ ] Comprobar persistencia después de reiniciar la aplicación.
+
+## Etapa 3. API obligatoria
+
+- [ ] Crear franquicia, sucursal y producto.
+- [ ] Eliminar producto y modificar su stock.
+- [ ] Consultar los productos con mayor stock por cada sucursal de una franquicia.
+- [ ] Documentar rutas, ejemplos y códigos HTTP.
+
+**Decisiones del contrato:** en un empate de stock se devolverán todos los productos empatados; las sucursales sin productos no aparecerán en ese listado. La frase «eliminar un nuevo producto» se interpreta como eliminar un producto existente de la sucursal.
+
+## Etapa 4. Calidad y puntos extra de la API
+
+- [ ] Añadir endpoints para actualizar los nombres de franquicia, sucursal y producto.
+- [ ] Probar flujos correctos, datos inválidos, recursos inexistentes, empates y sucursales vacías.
+- [ ] Mantener respuestas de error consistentes.
+
+## Etapa 5. Ejecución en otros equipos
+
+- [ ] Agregar Dockerfile y Docker Compose para iniciar API y MySQL con un comando.
+- [ ] Documentar pasos exactos para Windows y Linux/macOS.
+- [ ] Verificar una ejecución desde una copia limpia del repositorio.
+- [ ] Configurar una opción de MySQL administrado en un proveedor de nube mediante variables de entorno.
+
+## Etapa 6. Entrega pública y extras de infraestructura
+
+- [ ] Revisar que no haya secretos ni archivos generados en Git.
+- [ ] Publicar el repositorio con historial de commits y README final.
+- [ ] Si se dispone de cuenta y proveedor, aprovisionar la persistencia con infraestructura como código y desplegar la aplicación en la nube.
+
+La programación reactiva es un punto extra opcional. Se evaluará después de cumplir y probar los criterios obligatorios, para no introducir complejidad que perjudique la entrega.
