@@ -35,11 +35,27 @@ public class FranchiseService {
     }
 
     @Transactional
+    public FranchiseResponse renameFranchise(Long franchiseId, String name) {
+        Franchise franchise = franchises.findById(franchiseId)
+                .orElseThrow(() -> new ResourceNotFoundException("Franquicia no encontrada: " + franchiseId));
+        franchise.rename(name);
+        return new FranchiseResponse(franchise.getId(), franchise.getName());
+    }
+
+    @Transactional
     public BranchResponse addBranch(Long franchiseId, String name) {
         Franchise franchise = franchises.findById(franchiseId)
                 .orElseThrow(() -> new ResourceNotFoundException("Franquicia no encontrada: " + franchiseId));
         Branch branch = branches.saveAndFlush(franchise.addBranch(name));
         return new BranchResponse(branch.getId(), franchiseId, branch.getName());
+    }
+
+    @Transactional
+    public BranchResponse renameBranch(Long branchId, String name) {
+        Branch branch = branches.findById(branchId)
+                .orElseThrow(() -> new ResourceNotFoundException("Sucursal no encontrada: " + branchId));
+        branch.rename(name);
+        return new BranchResponse(branch.getId(), branch.getFranchise().getId(), branch.getName());
     }
 
     @Transactional
@@ -61,6 +77,13 @@ public class FranchiseService {
     public ProductResponse updateStock(Long branchId, Long productId, int stock) {
         Product product = findProductInBranch(branchId, productId);
         product.changeStock(stock);
+        return toProductResponse(product);
+    }
+
+    @Transactional
+    public ProductResponse renameProduct(Long branchId, Long productId, String name) {
+        Product product = findProductInBranch(branchId, productId);
+        product.rename(name);
         return toProductResponse(product);
     }
 

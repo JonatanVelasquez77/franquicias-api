@@ -5,8 +5,11 @@ La URL base es `http://localhost:APP_PORT`; `APP_PORT` se define en `.env` (8080
 | Acción | Método y ruta | Cuerpo | Resultado |
 | --- | --- | --- | --- |
 | Crear franquicia | `POST /api/franchises` | `{"name":"Marca Uno"}` | `201`, franquicia con `id` y `name` |
+| Cambiar nombre de franquicia | `PATCH /api/franchises/{franchiseId}/name` | `{"name":"Marca Nueva"}` | `200`, franquicia actualizada |
 | Agregar sucursal | `POST /api/franchises/{franchiseId}/branches` | `{"name":"Centro"}` | `201`, sucursal con `id`, `franchiseId` y `name` |
+| Cambiar nombre de sucursal | `PATCH /api/branches/{branchId}/name` | `{"name":"Centro Renovado"}` | `200`, sucursal actualizada |
 | Agregar producto | `POST /api/branches/{branchId}/products` | `{"name":"Café","stock":8}` | `201`, producto con `id`, `branchId`, `name` y `stock` |
+| Cambiar nombre de producto | `PATCH /api/branches/{branchId}/products/{productId}/name` | `{"name":"Café Especial"}` | `200`, producto actualizado |
 | Eliminar producto | `DELETE /api/branches/{branchId}/products/{productId}` | Sin cuerpo | `204`, sin cuerpo |
 | Modificar stock | `PATCH /api/branches/{branchId}/products/{productId}/stock` | `{"stock":12}` | `200`, producto actualizado |
 | Máximo stock por sucursal | `GET /api/franchises/{franchiseId}/products/max-stock-by-branch` | Sin cuerpo | `200`, lista descrita abajo |
@@ -45,6 +48,9 @@ Sustituye el puerto y los identificadores por los que recibas en las respuestas.
 curl -i -X POST http://localhost:8081/api/franchises -H 'Content-Type: application/json' -d '{"name":"Marca Uno"}'
 curl -i -X POST http://localhost:8081/api/franchises/1/branches -H 'Content-Type: application/json' -d '{"name":"Centro"}'
 curl -i -X POST http://localhost:8081/api/branches/1/products -H 'Content-Type: application/json' -d '{"name":"Café","stock":8}'
+curl -i -X PATCH http://localhost:8081/api/franchises/1/name -H 'Content-Type: application/json' -d '{"name":"Marca Nueva"}'
+curl -i -X PATCH http://localhost:8081/api/branches/1/name -H 'Content-Type: application/json' -d '{"name":"Centro Renovado"}'
+curl -i -X PATCH http://localhost:8081/api/branches/1/products/1/name -H 'Content-Type: application/json' -d '{"name":"Café Especial"}'
 curl -i -X PATCH http://localhost:8081/api/branches/1/products/1/stock -H 'Content-Type: application/json' -d '{"stock":12}'
 curl -i http://localhost:8081/api/franchises/1/products/max-stock-by-branch
 curl -i -X DELETE http://localhost:8081/api/branches/1/products/1

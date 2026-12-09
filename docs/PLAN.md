@@ -31,13 +31,15 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 
 **Decisiones del contrato:** en un empate de stock se devolverán todos los productos empatados; las sucursales sin productos no aparecerán en ese listado. La frase «eliminar un nuevo producto» se interpreta como eliminar un producto existente de la sucursal.
 
-**Comprobación:** tres pruebas de integración HTTP cubren creación, cambio de stock, eliminación, validación, pertenencia a sucursal, máximos, empates y sucursales vacías. La prueba de persistencia existente también pasó.
+**Comprobación:** tres pruebas de integración HTTP cubren creación, cambio de stock, eliminación, validación, pertenencia a sucursal, máximos, empates y sucursales vacías. La prueba de persistencia existente también pasó. En Ubuntu también se comprobaron manualmente todos los endpoints obligatorios con Docker y MySQL.
 
 ## Etapa 4. Calidad y puntos extra de la API
 
-- [ ] Añadir endpoints para actualizar los nombres de franquicia, sucursal y producto.
-- [ ] Probar flujos correctos, datos inválidos, recursos inexistentes, empates y sucursales vacías.
-- [ ] Mantener respuestas de error consistentes.
+- [x] Añadir endpoints para actualizar los nombres de franquicia, sucursal y producto.
+- [x] Probar flujos correctos, datos inválidos, recursos inexistentes, empates y sucursales vacías.
+- [x] Mantener respuestas de error consistentes.
+
+**Comprobación:** las pruebas de integración HTTP incluyen los tres cambios de nombre, su persistencia, validación y pertenencia del producto a la sucursal. Las pruebas anteriores siguen cubriendo empates y sucursales vacías. El conjunto completo terminó con 7 pruebas correctas.
 
 ## Etapa 5. Ejecución en otros equipos y persistencia en la nube
 

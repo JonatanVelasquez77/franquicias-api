@@ -150,4 +150,67 @@ class ApiIntegrationTests {
         mvc.perform(get("/api/franchises/999/products/max-stock-by-branch"))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void renamesFranchiseBranchAndProductAndPersistsTheirNames() throws Exception {
+        Franchise franchise = new Franchise("Marca Uno");
+        Branch branch = franchise.addBranch("Centro");
+        Product product = branch.addProduct("Café", 12);
+        franchises.saveAndFlush(franchise);
+
+        mvc.perform(patch("/api/franchises/{id}/name", franchise.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"  Marca Nueva  \"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Marca Nueva"));
+
+        mvc.perform(patch("/api/branches/{id}/name", branch.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"  Centro Renovado  \"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.franchiseId").value(franchise.getId().intValue()))
+                .andExpect(jsonPath("$.name").value("Centro Renovado"));
+
+        mvc.perform(patch("/api/branches/{branchId}/products/{productId}/name", branch.getId(), product.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"  Café Especial  \"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Café Especial"))
+                .andExpect(jsonPath("$.stock").value(12));
+
+        assertEquals("Marca Nueva", franchises.findById(franchise.getId()).orElseThrow().getName());
+        assertEquals("Centro Renovado", branches.findById(branch.getId()).orElseThrow().getName());
+        assertEquals("Café Especial", products.findById(product.getId()).orElseThrow().getName());
+        mvc.perform(get("/api/franchises/{id}/products/max-stock-by-branch", franchise.getId()))
+                .andExpect(jsonPath("$[0].branchName").value("Centro Renovado"))
+                .andExpect(jsonPath("$[0].productName").value("Café Especial"));
+    }
+
+    @Test
+    void validatesRenamesAndChecksProductBranchOwnership() throws Exception {
+        Franchise franchise = new Franchise("Marca Uno");
+        Branch center = franchise.addBranch("Centro");
+        Product product = center.addProduct("Café", 12);
+        Branch north = franchise.addBranch("Norte");
+        franchises.saveAndFlush(franchise);
+
+        mvc.perform(patch("/api/franchises/{id}/name", franchise.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"  \"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
+                .andExpect(jsonPath("$.fields.name").exists());
+
+        mvc.perform(patch("/api/branches/{id}/name", 999)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Otra\"}"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND"));
+
+        mvc.perform(patch("/api/branches/{branchId}/products/{productId}/name", north.getId(), product.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Otro\"}"))
+                .andExpect(status().isNotFound());
+        assertEquals("Café", products.findById(product.getId()).orElseThrow().getName());
+    }
 }

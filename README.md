@@ -4,7 +4,7 @@ Prueba técnica desarrollada con Spring Boot. Este repositorio se construye por 
 
 ## Estado actual
 
-**Etapa 3: API obligatoria.** Están implementados los endpoints de franquicias, sucursales, productos, stock y consulta de máximo stock por sucursal. La base local funciona con MySQL y Docker Compose. **Todavía no hay una base de datos aprovisionada en la nube**; ese criterio del enunciado sigue pendiente.
+**Etapa 4: API obligatoria y cambios de nombre.** Están implementados los endpoints de franquicias, sucursales, productos, stock, consulta de máximo stock por sucursal y los tres cambios de nombre opcionales. La base local funciona con MySQL y Docker Compose. **Todavía no hay una base de datos aprovisionada en la nube**; ese criterio del enunciado sigue pendiente.
 
 ## Requisitos para desarrollo local
 

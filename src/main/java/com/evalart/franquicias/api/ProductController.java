@@ -2,6 +2,7 @@ package com.evalart.franquicias.api;
 
 import com.evalart.franquicias.api.dto.ProductCreateRequest;
 import com.evalart.franquicias.api.dto.ProductResponse;
+import com.evalart.franquicias.api.dto.NameRequest;
 import com.evalart.franquicias.api.dto.StockUpdateRequest;
 import com.evalart.franquicias.service.FranchiseService;
 import jakarta.validation.Valid;
@@ -41,5 +42,11 @@ public class ProductController {
     public ProductResponse updateStock(@PathVariable Long branchId, @PathVariable Long productId,
                                        @Valid @RequestBody StockUpdateRequest request) {
         return service.updateStock(branchId, productId, request.stock());
+    }
+
+    @PatchMapping("/{productId}/name")
+    public ProductResponse renameProduct(@PathVariable Long branchId, @PathVariable Long productId,
+                                         @Valid @RequestBody NameRequest request) {
+        return service.renameProduct(branchId, productId, request.name());
     }
 }
