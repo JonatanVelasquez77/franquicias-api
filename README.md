@@ -9,7 +9,7 @@ Prueba técnica desarrollada con Spring Boot. Este repositorio se construye por 
 ## Requisitos para desarrollo local
 
 - Git.
-- Docker Desktop con contenedores Linux en Windows, o Docker Engine con el plugin Compose en Ubuntu, para ejecutar API y MySQL juntos.
+- Docker Desktop con contenedores Linux en Windows, o Docker Engine con `docker compose` o `docker-compose` en Ubuntu, para ejecutar API y MySQL juntos.
 - JDK 21 solo si deseas compilar o ejecutar las pruebas fuera de Docker. Maven no necesita instalación adicional porque el repositorio incluye `mvnw` y `mvnw.cmd`.
 
 ## Arranque local con Docker
@@ -29,22 +29,24 @@ docker compose ps
 Invoke-RestMethod http://localhost:8080/actuator/health
 ```
 
-Antes de `docker compose config`, guarda `.env` con dos claves locales propias, una para `DB_PASSWORD` y otra para `DB_ROOT_PASSWORD`. El resultado esperado del endpoint de salud contiene `"status":"UP"`. Si cambias `APP_PORT`, usa ese puerto en la URL. Para ver el arranque: `docker compose logs -f api`. Para detener: `docker compose down`; el volumen de MySQL conserva los datos. `docker compose down --volumes` sí borra ese volumen.
+En una copia nueva del repositorio, copia `.env.example` **una sola vez**. Antes de `docker compose config`, guarda `.env` con dos claves locales propias, una para `DB_PASSWORD` y otra para `DB_ROOT_PASSWORD`. El resultado esperado del endpoint de salud contiene `"status":"UP"`. Si cambias `APP_PORT`, usa ese puerto en la URL. Para ver el arranque: `docker compose logs -f api`. Para detener: `docker compose down`; el volumen de MySQL conserva los datos. `docker compose down --volumes` sí borra ese volumen.
 
 `docker version` debe mostrar tanto **Client** como **Server**. Si solo muestra Client, espera a que Docker Desktop termine de iniciar. Si `docker compose version` falla, revisa la instalación de Docker Desktop. Consulta los [requisitos oficiales de Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/) y la [configuración de WSL 2](https://docs.docker.com/desktop/features/wsl/).
 
-En **Ubuntu**, comprueba primero `docker info` y `docker compose version`. Si ambos funcionan, ejecuta:
+En **Ubuntu**, comprueba primero `docker info`. Tu instalación puede tener el plugin (`docker compose version`) o el ejecutable independiente (`docker-compose version`). Usa la variante que funcione; por ejemplo, con `docker-compose`:
 
 ```bash
-cp .env.example .env
-# Edita .env y cambia las dos claves de ejemplo.
-docker compose config --quiet
-docker compose up --build -d
-docker compose ps
+cp .env.example .env   # solo si .env todavía no existe
+nano .env              # cambia las dos claves de ejemplo
+docker-compose config --quiet
+docker-compose up --build -d
+docker-compose ps
 curl http://localhost:8080/actuator/health
 ```
 
-Si `docker info` indica falta de permisos, revisa el [acceso del usuario al motor de Docker](https://docs.docker.com/engine/install/linux-postinstall/). Si `docker compose version` falla, instala el [plugin Compose para Ubuntu](https://docs.docker.com/compose/install/linux/). Ambos comandos deben funcionar antes de `docker compose up`. En macOS se usan los mismos comandos de arranque con Docker Desktop.
+Si `docker info` indica falta de permisos, prueba `sudo docker info`. Si funciona con `sudo`, agrega tu usuario al grupo `docker` con `sudo usermod -aG docker "$USER"`, cierra la sesión de Ubuntu por completo, vuelve a entrar y comprueba `docker info`. El grupo `docker` otorga privilegios equivalentes a administrador; consulta el [procedimiento oficial](https://docs.docker.com/engine/install/linux-postinstall/). Si también falla con `sudo`, comprueba que el servicio Docker esté activo. No necesitas instalar el plugin `docker compose` para esta instalación si `docker-compose` ya funciona. En macOS se usan los mismos comandos de arranque con Docker Desktop, normalmente con `docker compose`.
+
+`DB_NAME` es el nombre de la base y `DB_USER` el usuario de la aplicación. `DB_PASSWORD` y `DB_ROOT_PASSWORD` son **contraseñas nuevas que eliges para MySQL local**; no se obtienen de internet. Puedes generar cada una con `openssl rand -hex 24`. Usa dos valores diferentes y no compartas el contenido de `.env`. Las credenciales de una base administrada en la nube serán otras, proporcionadas o definidas al crearla en ese proveedor.
 
 Al iniciar, Flyway aplica automáticamente la migración `V1__create_franchise_schema.sql` y Hibernate comprueba que las entidades coinciden con las tablas. Si ejecutas la API fuera de Docker, configura `DB_URL`, `DB_USER` y `DB_PASSWORD` para apuntar a MySQL.
 
