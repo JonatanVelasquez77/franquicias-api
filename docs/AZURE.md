@@ -26,6 +26,8 @@ Configuración inicial para esta prueba:
 
 En **Redes**, selecciona **Acceso público (direcciones IP permitidas)** y **Agregar la dirección IP actual del cliente**. No abras el acceso a todas las IP ni actives la opción de todos los servicios de Azure para esta prueba local. El contenedor Docker sale a Internet por la IP pública de tu equipo. Si cambia esa IP, actualiza la regla de firewall en el portal. Azure indica que la propagación de la regla puede tardar unos minutos; la salida TCP hacia el puerto 3306 también debe estar permitida. [Guía oficial de red y firewall](https://learn.microsoft.com/en-us/azure/mysql/security/security-how-to-manage-firewall-portal).
 
+Si la implementación falla con `ProvisionNotSupportedForRegion`, el servidor **no se creó**: la suscripción no obtuvo acceso a MySQL Flexible Server en la región elegida. Prueba otra región que ofrezca el servicio, conservando `Standard_B1ms` y los demás límites gratuitos; la [oferta gratuita puede usarse en cualquier región disponible](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/create-free-services#services-can-be-created-in-any-region). Si la restricción se repite, solicita acceso regional a [soporte de Azure](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/resolve-capacity-errors#enable-region). Un grupo de recursos vacío o una implementación fallida no demuestra que exista el servidor.
+
 **Revisa el resumen y el coste antes de seleccionar Crear.** Guarda el nombre completo del servidor y el usuario administrador; guarda la contraseña solo en un gestor de contraseñas o en el archivo local ignorado por Git. No la envíes por chat ni la incluyas en capturas.
 
 ## 2. Crear la base `franquicias`
