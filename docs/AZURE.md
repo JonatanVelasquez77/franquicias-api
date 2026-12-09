@@ -8,6 +8,8 @@ En [Azure Portal](https://portal.azure.com/), busca **Servicios gratuitos** y en
 
 **No aceptes los valores de un formulario nuevo sin revisarlos.** El portal puede proponer `Standard_D4ads_v5`, 64 GiB y alta disponibilidad; esa combinación no corresponde a la oferta gratuita y puede mostrar cientos de dólares mensuales. En **Datos básicos**, busca **Tipo de carga de trabajo** y elige **Desarrollo**. En **Proceso y almacenamiento**, abre **Configurar servidor**, selecciona **Burstable / Standard_B1ms**, almacenamiento dentro del límite gratuito y retención de respaldo de 7 días; guarda. Deja **Alta disponibilidad** desactivada. La [guía oficial de creación](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/quickstart-create-server-portal) describe esos controles. Si no puedes seleccionar estas opciones o confirmar la elegibilidad de tu suscripción, detente antes de crear el recurso.
 
+Para esta carga de prueba, elige **IOPS preaprovisionadas** en el valor básico (100 IOPS, si el portal lo ofrece) en vez de escalado automático, que puede facturarse según el uso. Activa **Agregar regla de firewall para la dirección IP actual**, que en algunos formularios aparece dentro de Datos básicos. Antes de crear, abre **Suscripciones → tu suscripción** y comprueba que aparezca la sección de uso de servicios gratuitos. [Microsoft indica](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/check-free-service-usage) que, si esa sección no aparece, los beneficios gratuitos no están disponibles para esa suscripción. Un estimado mensual en el formulario no confirma por sí mismo si se aplicará la oferta.
+
 Configuración inicial para esta prueba:
 
 | Campo | Valor recomendado |
