@@ -57,6 +57,8 @@ curl http://localhost:8080/actuator/health
 
 `DB_NAME` es el nombre de la base y `DB_USER` el usuario de la aplicación. `DB_PASSWORD` y `DB_ROOT_PASSWORD` son **contraseñas nuevas que eliges para MySQL local**; no se obtienen de internet. Puedes generar cada una con `openssl rand -hex 24`. Usa dos valores diferentes y no compartas el contenido de `.env`. Las credenciales de una base administrada en la nube serán otras, proporcionadas o definidas al crearla en ese proveedor.
 
+Si el arranque falla con `Bind for 0.0.0.0:8080 failed: port is already allocated`, otro proceso usa el puerto del equipo. Cambia `APP_PORT=8081` en `.env`, ejecuta de nuevo `sudo docker-compose up -d` (o la variante sin `sudo` que corresponda) y consulta `http://localhost:8081/actuator/health`. El puerto interno de la API sigue siendo 8080 y MySQL no pierde sus datos.
+
 Al iniciar, Flyway aplica automáticamente la migración `V1__create_franchise_schema.sql` y Hibernate comprueba que las entidades coinciden con las tablas. Si ejecutas la API fuera de Docker, configura `DB_URL`, `DB_USER` y `DB_PASSWORD` para apuntar a MySQL.
 
 Para las pruebas locales, comprueba `java -version` y ejecuta `./mvnw test` en Linux/macOS o `.\mvnw.cmd test` en Windows. Las pruebas usan una base H2 aislada; no modifican la base MySQL de Docker.
