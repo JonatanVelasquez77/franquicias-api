@@ -4,7 +4,7 @@ Prueba técnica desarrollada con Spring Boot. Este repositorio se construye por 
 
 ## Estado actual
 
-**Etapa 4: API obligatoria y cambios de nombre.** Están implementados los endpoints de franquicias, sucursales, productos, stock, consulta de máximo stock por sucursal y los tres cambios de nombre opcionales. La base local funciona con MySQL y Docker Compose. **Todavía no hay una base de datos aprovisionada en la nube**; ese criterio del enunciado sigue pendiente.
+**Etapa 5: conexión con la nube.** Están implementados los endpoints obligatorios y los tres cambios de nombre opcionales. La base local funciona con MySQL y Docker Compose. El servidor Azure Database for MySQL Flexible Server ya está creado; falta crear la base `franquicias` dentro de él y comprobar la API conectada a Azure.
 
 ## Requisitos para desarrollo local
 
@@ -69,7 +69,7 @@ Para las pruebas locales, comprueba `java -version` y ejecuta `./mvnw test` en L
 
 La entrega final debe crear una instancia MySQL administrada en un proveedor de nube y conectar la API a ella. Se eligió **Azure Database for MySQL Flexible Server**; los pasos de creación, coste, conexión y comprobación están en [docs/AZURE.md](docs/AZURE.md). El archivo `compose.cloud.yaml` ejecuta **solo la API** contra esa instancia, mediante `DB_URL`, `DB_USER` y `DB_PASSWORD`. Usa un proyecto Compose distinto y el puerto externo 8082 por defecto para que pueda coexistir con la API local en 8081. La URL de ejemplo exige TLS y verificación de identidad.
 
-Falta aprovisionar la base en Azure, autorizar el acceso desde la API y verificar allí la migración y la persistencia. Hasta completar esos pasos, no se considerará cumplido el requisito de nube. El despliegue de **toda** la solución en la nube es un punto extra distinto.
+El servidor flexible `franquicias` ya figura en estado `Ready` en West US 2 con MySQL 8.4. Falta crear la base `franquicias` dentro de él, autorizar el acceso desde la API y verificar allí la migración y la persistencia. Hasta completar esos pasos, no se considerará cumplido el requisito de nube. El despliegue de **toda** la solución en la nube es un punto extra distinto.
 
 ## Seguimiento
 
