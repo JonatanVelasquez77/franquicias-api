@@ -72,6 +72,8 @@ Invoke-RestMethod http://localhost:8082/actuator/health
 
 Repite la consulta de salud cada pocos segundos hasta recibir `"status":"UP"`. El proyecto Compose de Azure tiene otro nombre; no sustituye los contenedores `api` y `db` del modo local. Si no llega a `UP`, consulta `sudo docker-compose --env-file .env.cloud -f compose.cloud.yaml logs --tail=100 api` en Ubuntu o la variante sin `sudo` en Windows. Las causas más comunes son firewall, base `franquicias` inexistente, credenciales o verificación TLS. No desactives TLS para resolver un error: comprueba primero el nombre completo del servidor y su cadena de certificados. [Guía oficial de TLS en Azure MySQL](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-connect-tls-ssl).
 
+Si el registro muestra `SQL State: 28000`, `Error Code: 1045` y `Access denied`, comprueba que `DB_USER` sea el inicio de sesión del administrador del servidor y que `DB_PASSWORD` coincida con su contraseña. En Azure Portal puedes usar **Restablecer contraseña** en la página del servidor. Actualiza el archivo local `.env.cloud` y recrea solo la API, sin recompilar: `sudo docker-compose --env-file .env.cloud -f compose.cloud.yaml up -d --no-build --force-recreate`. No compartas la contraseña ni la incluyas en Git. [Diagnóstico oficial del error 1045](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-troubleshoot-connectivity-issues).
+
 ## 4. Comprobar migración y persistencia
 
 Cuando la salud esté en `UP`, crea una franquicia, una sucursal y un producto por la API de Azure, usando `http://localhost:8082` y los identificadores devueltos. El contrato y los ejemplos están en [API.md](API.md). Consulta `GET /api/franchises/{franchiseId}/products/max-stock-by-branch` y anota la respuesta. Reinicia **solo** la API de Azure:
@@ -81,5 +83,7 @@ sudo docker-compose --env-file .env.cloud -f compose.cloud.yaml restart api
 ```
 
 Espera otra vez a `UP` y repite la consulta. Si sigue apareciendo el producto, verificaste que los datos están en Azure y sobreviven al reinicio del contenedor. En Windows, usa el mismo comando sin `sudo` y con `docker compose`.
+
+**Resultado de esta prueba (9 de diciembre de 2026):** la API respondió `UP` en el puerto 8082. Se crearon una franquicia, una sucursal y un producto con stock 11; `GET /api/franchises/1/products/max-stock-by-branch` devolvió el producto antes y después de reiniciar solo la API. Flyway inicializó el esquema durante el arranque. Los datos locales del Compose con MySQL no se copiaron a Azure.
 
 Para detener solo esta API: `sudo docker-compose --env-file .env.cloud -f compose.cloud.yaml down` en Ubuntu o la variante de Windows. Esto **no elimina el servidor de Azure**. Cuando ya no necesites conservar la demostración, revisa el coste y elimina el recurso desde Azure Portal; no borres el grupo de recursos si contiene recursos ajenos a la prueba.

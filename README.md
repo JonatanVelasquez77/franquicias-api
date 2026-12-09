@@ -4,7 +4,7 @@ Prueba técnica desarrollada con Spring Boot. Este repositorio se construye por 
 
 ## Estado actual
 
-**Etapa 5: conexión con la nube.** Están implementados los endpoints obligatorios y los tres cambios de nombre opcionales. La base local funciona con MySQL y Docker Compose. El servidor Azure Database for MySQL Flexible Server ya está creado; falta crear la base `franquicias` dentro de él y comprobar la API conectada a Azure.
+**Etapa 5: persistencia en la nube verificada.** Están implementados los endpoints obligatorios y los tres cambios de nombre opcionales. La base local funciona con MySQL y Docker Compose. La API también se conectó a Azure Database for MySQL Flexible Server: creó y consultó datos que permanecieron tras reiniciar el contenedor. Queda comprobar el arranque desde una copia limpia y publicar el repositorio.
 
 ## Requisitos para desarrollo local
 
@@ -65,11 +65,11 @@ Al iniciar, Flyway aplica automáticamente la migración `V1__create_franchise_s
 
 Para las pruebas locales, comprueba `java -version` y ejecuta `./mvnw test` en Linux/macOS o `.\mvnw.cmd test` en Windows. Las pruebas usan una base H2 aislada; no modifican la base MySQL de Docker.
 
-## Persistencia en la nube: criterio pendiente
+## Persistencia en la nube: criterio verificado
 
-La entrega final debe crear una instancia MySQL administrada en un proveedor de nube y conectar la API a ella. Se eligió **Azure Database for MySQL Flexible Server**; los pasos de creación, coste, conexión y comprobación están en [docs/AZURE.md](docs/AZURE.md). El archivo `compose.cloud.yaml` ejecuta **solo la API** contra esa instancia, mediante `DB_URL`, `DB_USER` y `DB_PASSWORD`. Usa un proyecto Compose distinto y el puerto externo 8082 por defecto para que pueda coexistir con la API local en 8081. La URL de ejemplo exige TLS y verificación de identidad.
+Se eligió **Azure Database for MySQL Flexible Server**; los pasos de creación, coste, conexión y comprobación están en [docs/AZURE.md](docs/AZURE.md). El archivo `compose.cloud.yaml` ejecuta **solo la API** contra esa instancia, mediante `DB_URL`, `DB_USER` y `DB_PASSWORD`. Usa un proyecto Compose distinto y el puerto externo 8082 por defecto para que pueda coexistir con la API local en 8081. La URL de ejemplo exige TLS y verificación de identidad.
 
-El servidor flexible `franquicias` ya figura en estado `Ready` en West US 2 con MySQL 8.4. Falta crear la base `franquicias` dentro de él, autorizar el acceso desde la API y verificar allí la migración y la persistencia. Hasta completar esos pasos, no se considerará cumplido el requisito de nube. El despliegue de **toda** la solución en la nube es un punto extra distinto.
+El servidor flexible `franquicias` figura en estado `Ready` en West US 2 con MySQL 8.4. La base `franquicias` se creó en ese servidor. La API arrancó con salud `UP`, creó una franquicia, una sucursal y un producto en Azure, y la consulta de máximo stock devolvió el mismo producto antes y después de reiniciar la API. El despliegue de **toda** la solución en la nube es un punto extra distinto.
 
 ## Seguimiento
 
