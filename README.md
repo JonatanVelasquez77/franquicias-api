@@ -29,7 +29,7 @@ docker compose ps
 Invoke-RestMethod http://localhost:8080/actuator/health
 ```
 
-En una copia nueva del repositorio, copia `.env.example` **una sola vez**. Antes de `docker compose config`, guarda `.env` con dos claves locales propias, una para `DB_PASSWORD` y otra para `DB_ROOT_PASSWORD`. El resultado esperado del endpoint de salud contiene `"status":"UP"`. Si cambias `APP_PORT`, usa ese puerto en la URL. Para ver el arranque: `docker compose logs -f api`. Para detener: `docker compose down`; el volumen de MySQL conserva los datos. `docker compose down --volumes` sí borra ese volumen.
+En una copia nueva del repositorio, copia `.env.example` **una sola vez**. Antes de `docker compose config`, guarda `.env` con dos claves locales propias, una para `DB_PASSWORD` y otra para `DB_ROOT_PASSWORD`. **`Started` en la salida de `up -d` no significa que Spring Boot ya acepte peticiones.** Tras `up -d`, repite la consulta a `/actuator/health` cada pocos segundos hasta que responda con `"status":"UP"`; solo entonces prueba los endpoints de la API. Una petición enviada durante el arranque puede fallar con `Recv failure: Connection reset by peer`. Si cambias `APP_PORT`, usa ese puerto en la URL. Para ver el arranque: `docker compose logs -f api`. Para detener: `docker compose down`; el volumen de MySQL conserva los datos. `docker compose down --volumes` sí borra ese volumen.
 
 `docker version` debe mostrar tanto **Client** como **Server**. Si solo muestra Client, espera a que Docker Desktop termine de iniciar. Si `docker compose version` falla, revisa la instalación de Docker Desktop. Consulta los [requisitos oficiales de Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/) y la [configuración de WSL 2](https://docs.docker.com/desktop/features/wsl/).
 
@@ -58,6 +58,8 @@ curl http://localhost:8080/actuator/health
 `DB_NAME` es el nombre de la base y `DB_USER` el usuario de la aplicación. `DB_PASSWORD` y `DB_ROOT_PASSWORD` son **contraseñas nuevas que eliges para MySQL local**; no se obtienen de internet. Puedes generar cada una con `openssl rand -hex 24`. Usa dos valores diferentes y no compartas el contenido de `.env`. Las credenciales de una base administrada en la nube serán otras, proporcionadas o definidas al crearla en ese proveedor.
 
 Si el arranque falla con `Bind for 0.0.0.0:8080 failed: port is already allocated`, otro proceso usa el puerto del equipo. Cambia `APP_PORT=8081` en `.env`, ejecuta de nuevo `sudo docker-compose up -d` (o la variante sin `sudo` que corresponda) y consulta `http://localhost:8081/actuator/health`. El puerto interno de la API sigue siendo 8080 y MySQL no pierde sus datos.
+
+También en Ubuntu, espera a que `/actuator/health` devuelva `UP` antes de hacer el primer `POST`. Si la conexión se reinicia justo después de `up -d`, vuelve a comprobar la salud unos segundos después. Si nunca llega a `UP`, consulta `sudo docker-compose logs --tail=100 api` (o `docker-compose` sin `sudo` si tu usuario tiene acceso a Docker).
 
 Al iniciar, Flyway aplica automáticamente la migración `V1__create_franchise_schema.sql` y Hibernate comprueba que las entidades coinciden con las tablas. Si ejecutas la API fuera de Docker, configura `DB_URL`, `DB_USER` y `DB_PASSWORD` para apuntar a MySQL.
 
