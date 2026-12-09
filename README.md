@@ -4,7 +4,9 @@ Prueba técnica desarrollada con Spring Boot. Este repositorio se construye por 
 
 ## Estado actual
 
-**Etapa 5: persistencia en la nube verificada.** Están implementados los endpoints obligatorios y los tres cambios de nombre opcionales. La base local funciona con MySQL y Docker Compose. La API también se conectó a Azure Database for MySQL Flexible Server: creó y consultó datos que permanecieron tras reiniciar el contenedor. Una copia limpia compiló y pasó las siete pruebas automáticas; queda comprobar en ella el arranque Docker y publicar el repositorio.
+**Entrega publicada.** Están implementados los endpoints obligatorios y los tres cambios de nombre opcionales. La base local funciona con MySQL y Docker Compose. La API también se conectó a Azure Database for MySQL Flexible Server: creó y consultó datos que permanecieron tras reiniciar el contenedor. Una copia limpia compiló y pasó las siete pruebas automáticas. El arranque Docker se verificó en Ubuntu desde el directorio de trabajo; no se ha repetido desde la copia limpia ni en Windows.
+
+**Repositorio público:** [JonatanVelasquez77/franquicias-api](https://github.com/JonatanVelasquez77/franquicias-api).
 
 ## Requisitos para desarrollo local
 

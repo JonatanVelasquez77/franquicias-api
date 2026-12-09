@@ -56,9 +56,9 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 ## Etapa 6. Entrega pública y extras de infraestructura
 
 - [x] Revisar que no haya secretos ni archivos generados en Git.
-- [ ] Publicar el repositorio con historial de commits y README final.
+- [x] Publicar el repositorio con historial de commits y README final.
 - [ ] Como puntos extra, aprovisionar la persistencia con infraestructura como código y desplegar toda la aplicación en la nube.
 
 La programación reactiva es un punto extra opcional. Se evaluará después de cumplir y probar los criterios obligatorios, para no introducir complejidad que perjudique la entrega.
 
-**Revisión para publicación:** `.env`, `.env.cloud` y `target/` están ignorados. Los archivos de credenciales locales no aparecen en el historial Git. La copia limpia terminó con `BUILD SUCCESS` y 7 pruebas correctas. Aún no se ha configurado un remoto público.
+**Revisión para publicación:** `.env`, `.env.cloud` y `target/` están ignorados. Los archivos de credenciales locales no aparecen en el historial Git. La copia limpia terminó con `BUILD SUCCESS` y 7 pruebas correctas. La rama `main` se publicó en [GitHub](https://github.com/JonatanVelasquez77/franquicias-api) y se verificó que el remoto público apunta al mismo commit.
