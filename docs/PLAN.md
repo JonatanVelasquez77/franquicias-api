@@ -51,12 +51,14 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 - [x] **Criterio obligatorio:** aprovisionar una instancia MySQL en un proveedor de nube.
 - [x] **Criterio obligatorio:** conectar la API a esa instancia y verificar migración, salud y persistencia.
 
-**Comprobación:** el usuario verificó Docker Compose en Ubuntu. El servidor flexible `franquicias` está en estado `Ready`, con MySQL 8.4 en West US 2 y la base de aplicación `franquicias` creada. La API arrancó con salud `UP`; Flyway pudo inicializar la base. Se crearon una franquicia, una sucursal y un producto mediante la API conectada a Azure; la consulta de máximo stock devolvió el mismo producto después de reiniciar el contenedor. El entorno restringido del agente no tiene acceso directo al motor Docker; el reinicio lo ejecutó el usuario. Falta repetir el arranque desde una copia limpia.
+**Comprobación:** el usuario verificó Docker Compose en Ubuntu. El servidor flexible `franquicias` está en estado `Ready`, con MySQL 8.4 en West US 2 y la base de aplicación `franquicias` creada. La API arrancó con salud `UP`; Flyway pudo inicializar la base. Se crearon una franquicia, una sucursal y un producto mediante la API conectada a Azure; la consulta de máximo stock devolvió el mismo producto después de reiniciar el contenedor. El entorno restringido del agente no tiene acceso directo al motor Docker; el reinicio lo ejecutó el usuario. Una copia limpia del repositorio compiló y pasó las 7 pruebas automáticas con Java 21 y Maven Wrapper. Falta repetir en ella el arranque Docker.
 
 ## Etapa 6. Entrega pública y extras de infraestructura
 
-- [ ] Revisar que no haya secretos ni archivos generados en Git.
+- [x] Revisar que no haya secretos ni archivos generados en Git.
 - [ ] Publicar el repositorio con historial de commits y README final.
 - [ ] Como puntos extra, aprovisionar la persistencia con infraestructura como código y desplegar toda la aplicación en la nube.
 
 La programación reactiva es un punto extra opcional. Se evaluará después de cumplir y probar los criterios obligatorios, para no introducir complejidad que perjudique la entrega.
+
+**Revisión para publicación:** `.env`, `.env.cloud` y `target/` están ignorados. Los archivos de credenciales locales no aparecen en el historial Git. La copia limpia terminó con `BUILD SUCCESS` y 7 pruebas correctas. Aún no se ha configurado un remoto público.
