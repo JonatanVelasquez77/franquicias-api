@@ -13,7 +13,7 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 
 **Resultado local:** Maven Wrapper 3.10.2 y JDK 21 compilaron el proyecto correctamente. Se omitieron las pruebas porque la prueba de arranque generada necesita la configuración de base de datos que corresponde a la siguiente etapa.
 
-## Etapa 2. Datos y persistencia
+## Etapa 2. Datos y persistencia local
 
 - [x] Modelar franquicia, sucursal y producto con identificadores y relaciones.
 - [x] Configurar MySQL mediante variables de entorno, sin credenciales en Git.
@@ -37,19 +37,21 @@ Esta lista permite revisar qué se hizo, cómo se comprobó y qué falta. Una et
 - [ ] Probar flujos correctos, datos inválidos, recursos inexistentes, empates y sucursales vacías.
 - [ ] Mantener respuestas de error consistentes.
 
-## Etapa 5. Ejecución en otros equipos
+## Etapa 5. Ejecución en otros equipos y persistencia en la nube
 
 - [x] Agregar Dockerfile y Docker Compose para iniciar API y MySQL con un comando.
 - [x] Documentar pasos exactos para Windows y Linux/macOS.
 - [ ] Verificar una ejecución desde una copia limpia del repositorio.
-- [ ] Configurar una opción de MySQL administrado en un proveedor de nube mediante variables de entorno.
+- [x] Preparar un modo de ejecución que conecte solo la API a MySQL administrado mediante variables de entorno.
+- [ ] **Criterio obligatorio:** aprovisionar una instancia MySQL en un proveedor de nube.
+- [ ] **Criterio obligatorio:** conectar la API a esa instancia y verificar migración, salud y persistencia.
 
-**Pendiente de comprobación:** la configuración de Compose pasó `config --quiet`, pero este entorno no permite iniciar contenedores. El arranque real con Docker se comprobará en un equipo con el motor disponible.
+**Pendiente de comprobación:** la configuración de Compose pasó `config --quiet`, pero este entorno no permite iniciar contenedores. El arranque real con Docker se comprobará en un equipo con el motor disponible. La prueba con MySQL local de la etapa 2 no satisface el requisito de proveedor de nube.
 
 ## Etapa 6. Entrega pública y extras de infraestructura
 
 - [ ] Revisar que no haya secretos ni archivos generados en Git.
 - [ ] Publicar el repositorio con historial de commits y README final.
-- [ ] Si se dispone de cuenta y proveedor, aprovisionar la persistencia con infraestructura como código y desplegar la aplicación en la nube.
+- [ ] Como puntos extra, aprovisionar la persistencia con infraestructura como código y desplegar toda la aplicación en la nube.
 
 La programación reactiva es un punto extra opcional. Se evaluará después de cumplir y probar los criterios obligatorios, para no introducir complejidad que perjudique la entrega.
